@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RAD Movie Night 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Alfa+Slab+One&family=Josefin+Sans:wght@300;600&display=swap" rel="stylesheet">
+<style>
+/* RAD Movie Night 2026: companion to RAD Prime Time. Same layout on black; one fixed marquee frame whose poster changes as you scroll. */
+:root{--bg:#0b0b0c;--ink:#f3efe8;--muted:#a9a39a;--line:#2e2b28;--card:#1a1917;--accent:#ffae42;--ok:#5fd39a;--no:#ff7a6e;--rail:84px;--fh:min(84vh,62vw);--bh:46svh}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+
+/* night sky */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* one-time popcorn burst */
+.popfx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.kern{position:absolute;left:0;top:var(--y0);width:var(--s);height:var(--s);animation:across var(--dur) linear var(--dl) both}
+.kern>.arc{width:100%;height:100%;animation:arc var(--dur) linear var(--dl) both}
+.kern svg{width:100%;height:100%;display:block;animation:spin var(--dur) linear var(--dl) both;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+/* x moves steadily across; y follows a true parabola (rise eases out, fall eases in) */
+@keyframes across{from{transform:translateX(var(--x0))}to{transform:translateX(var(--x1))}}
+@keyframes arc{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}50%{transform:translateY(var(--peak));animation-timing-function:cubic-bezier(.33,0,.67,.33)}100%{transform:translateY(var(--drop))}}
+@keyframes spin{0%{transform:rotate(0) scale(0);opacity:0}8%{transform:rotate(calc(var(--rot)*.08)) scale(1.15);opacity:1}14%{transform:rotate(calc(var(--rot)*.14)) scale(1)}80%{transform:rotate(calc(var(--rot)*.8)) scale(1);opacity:1}100%{transform:rotate(var(--rot)) scale(0);opacity:0}}
+/* rail + mobile bar */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);display:flex;align-items:flex-start;padding-top:12vh;justify-content:center;z-index:5}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rail a{display:flex;align-items:center;gap:10px;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--muted);text-decoration:none;padding:4px 10px;font-variant-numeric:tabular-nums}
+.rail a::before{content:"";width:14px;height:2px;background:var(--line);transition:width .25s,background .25s}
+.rail a.on{color:var(--accent)}.rail a.on::before{width:26px;background:var(--accent)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:6;display:none;background:var(--bg);border-bottom:1px solid var(--line);padding:0 16px}
+.topbar .row{display:flex;justify-content:space-between;align-items:center;height:40px;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;margin:0}
+.topbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:12px}
+.topbar b{flex:none;color:var(--accent);font-variant-numeric:tabular-nums}
+.topbar .bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--accent);transition:width .2s}
+
+/* stage + marquee */
+.stage{position:fixed;z-index:1;top:0;bottom:0;left:0;width:56%;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 60% 55% at calc(50% + var(--rail) / 2) 50%,rgba(255,170,70,.13),transparent 70%)}
+.marquee{position:absolute;left:calc(50% + var(--rail) / 2);top:50%;height:var(--fh);aspect-ratio:726/992;transform:translate(-50%,-50%);pointer-events:auto}
+.marquee>img{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;filter:brightness(.62) saturate(.9) drop-shadow(0 0 28px rgba(255,160,60,.3));transition:filter .35s}
+.marquee.swap>img{filter:brightness(.8) drop-shadow(0 0 50px rgba(255,190,90,.55))}
+/* chasing bulbs, laid over the photo's own bulbs */
+.bulbs{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bulb{position:absolute;width:6.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fffdf0 0,#ffe3a1 22%,rgba(255,176,70,.75) 42%,rgba(255,140,40,0) 70%);opacity:.12;transition:opacity .14s;mix-blend-mode:screen}
+.bulb.on{opacity:1}
+/* gold columns */
+.col{position:absolute;top:5%;bottom:3%;width:6.5%;z-index:0;background:linear-gradient(90deg,#4a3410,#c9a24a 18%,#f3dc92 28%,#9c7a2e 40%,#e6c877 55%,#8a6a28 70%,#d8b560 84%,#4a3410);border-radius:2px;box-shadow:0 0 24px rgba(0,0,0,.6)}
+.col::before,.col::after{content:"";position:absolute;left:-30%;right:-30%;height:3.2%;background:linear-gradient(#f3dc92,#9c7a2e);border-radius:2px}
+.col::before{top:-2.4%}.col::after{bottom:-2.4%}
+.col.l{left:-12%}.col.r{right:-12%}
+.poster{position:absolute;left:15.43%;top:11.49%;width:68.04%;height:76.01%;overflow:hidden;background:#080808;container-type:size;z-index:3;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.layer{position:absolute;inset:0}
+.art{transition:opacity .28s}
+.marquee.swap .art{opacity:0}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.glare{background:linear-gradient(125deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.03) 30%,transparent 42%);pointer-events:none}
+
+/* drawn poster cards (stand in until a poster image is added) */
+.tc{position:absolute;inset:0;display:grid;place-items:center;background:var(--g);color:var(--fg);text-align:center;overflow:hidden}
+.tc h3{margin:0;padding:0 9%;font:800 var(--fs,16cqw)/.92 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--fg);text-shadow:0 0 2cqw var(--ac),0 0 7cqw var(--ac);text-wrap:balance}
+.tc p{position:absolute;left:0;right:0;margin:0;font:700 5.5cqw "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--fg);opacity:.8}
+.tc .top{top:7%}.tc .bot{bottom:7%}
+
+/* content */
+main{position:relative;z-index:2;margin-left:56%}
+.ch{min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:clamp(56px,9vh,104px) max(24px,4vw)}
+.wrap{width:100%;max-width:620px}
+.kicker{font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.kicker small{display:block;margin-top:4px;font-size:13px;letter-spacing:.12em;color:var(--muted)}
+h1.hero{font:800 clamp(4rem,9vw,8rem)/.85 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 18px;letter-spacing:-.01em}
+h1.hero em{font-style:normal;color:var(--accent);display:block}
+.tag{font-style:italic;color:var(--muted);font-size:18px;margin:0 0 12px;max-width:32em}
+.updated{color:var(--muted);font-size:14px;margin:0 0 18px}
+.cue{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font:700 16px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cue svg{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.pill{display:inline-block;background:var(--ink);color:var(--bg);font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+h2{font:800 clamp(2.2rem,4.2vw,3.4rem)/1.02 "Barlow Condensed",sans-serif;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:20px 28px}
+.big{font:800 clamp(2.8rem,5vw,4.2rem)/1 "Barlow Condensed",sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.sh{display:flex;align-items:center;gap:12px}
+.sh .ic{width:clamp(34px,3.4vw,46px);height:clamp(34px,3.4vw,46px);flex:none;color:var(--ink)}
+.stat p{margin:4px 0 0;color:var(--muted);font-weight:500;font-size:15px;line-height:1.4}
+.show h2{font-size:clamp(2.6rem,5vw,4.2rem);margin-bottom:8px}
+.yr{display:inline-block;margin-left:10px;padding:1px 8px;border:1.5px solid currentColor;border-radius:4px;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.08em;vertical-align:2px}
+.desc{margin:0 0 14px;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.5;max-width:34em}
+.hint{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:10px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0;font-size:16px;max-width:34em}
+.hint b{color:var(--accent)}
+.hint svg{flex:none;width:30px;height:30px;color:var(--accent);margin-top:-2px}
+.meta{margin:0 0 22px;font-size:18px;color:var(--muted)}
+.meta b{color:var(--ink)}
+label.g{display:block;font-weight:600;color:var(--muted);margin-bottom:6px}
+select{font:600 17px Barlow,sans-serif;min-height:52px;width:100%;max-width:400px;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+select.ok{border-color:var(--ok)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.show h2 .mt{color:var(--accent)}
+.show h2 .yr{color:var(--ink)}
+.ticket{--paper:#e3893e;--ink:#2b1a0e;--acc:#b3261e;--stripe:linear-gradient(transparent,transparent);--hfam:"Alfa Slab One",serif;--hw:400;--hls:.04em;--sfam:"Alfa Slab One",serif;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;max-width:600px;padding:14px 22px;color:var(--ink);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='600' height='300' filter='url(%23m)'/%3E%3C/svg%3E"),
+    var(--stripe);
+  background-size:220px 220px,cover,auto;background-blend-mode:multiply,multiply,normal;
+  box-shadow:inset 0 0 38px rgba(90,55,20,.45),inset 0 0 6px rgba(90,55,20,.5);
+  -webkit-mask:radial-gradient(circle at 0 50%,#0000 5px,#000 5.5px) left/51% 14px repeat-y,radial-gradient(circle at 100% 50%,#0000 5px,#000 5.5px) right/51% 14px repeat-y;
+  mask:radial-gradient(circle at 0 50%,#0000 5px,#000 5.5px) left/51% 14px repeat-y,radial-gradient(circle at 100% 50%,#0000 5px,#000 5.5px) right/51% 14px repeat-y;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.5)) sepia(.08)}
+/* worn ink and paper flecks over everything */
+.ticket::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:.35;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .9 10 0 0 0 -6.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23s)'/%3E%3C/svg%3E")}
+.ticket::before{content:"";position:absolute;inset:14px 22px;border:2.5px solid var(--ink);pointer-events:none;opacity:.9}
+.ticket.double::before{outline:1.5px solid var(--ink);outline-offset:-7px}
+.t-side,.t-num{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;padding:14px 10px;color:var(--acc)}
+.t-side{transform:rotate(180deg);font:800 13px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.t-side.l{border-left:2.5px solid var(--ink)}
+.t-num{font:700 clamp(1.3rem,3vw,1.8rem)/1 "Courier New",monospace;letter-spacing:.12em}
+.t-num.r{border-left:2.5px solid var(--ink)}.t-num.l{border-right:2.5px solid var(--ink);transform:rotate(180deg)}
+.t-admit-v{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;padding:10px 12px;border-left:2.5px solid var(--ink);font:400 clamp(1.6rem,3.4vw,2.2rem)/.9 "Alfa Slab One",serif;text-transform:uppercase;text-align:center;color:var(--ink)}
+.t-main{position:relative;padding:16px 20px 14px;text-align:center}
+.t-k{margin:0;font:var(--hw) clamp(1.8rem,4vw,2.6rem)/1 var(--hfam);letter-spacing:var(--hls);text-transform:uppercase}
+.t-band{margin:-2px -6px 10px;padding:8px 10px;background:var(--ink);color:var(--paper)}
+.t-band .t-k{color:var(--paper)}
+.t-rule{margin:8px auto 6px;border-top:2.5px solid var(--ink);width:78%}
+.t-admit{margin:0;font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.ticket .fl{display:none}
+.ticket .fs{margin:10px 0 4px;font:400 clamp(4rem,10vw,6.4rem)/.9 var(--sfam)!important;color:var(--acc)!important}
+.ticket .fs span{color:var(--ink)!important;font-size:.45em}
+.ticket.tpill .fs{display:inline-block;padding:4px 30px 8px;border-radius:999px;background:var(--acc);color:var(--paper)!important;font-size:clamp(3rem,8vw,4.6rem)!important}
+.ticket.tpill .fs span{color:var(--paper)!important}
+.ticket .fm{margin:6px 0 0;font:600 16px/1.35 Barlow,sans-serif;color:var(--ink)}
+/* Admit One button: a small orange ticket */
+.ticket.tbtn{display:inline-flex;align-items:center;gap:10px;max-width:none;min-height:44px;padding:0 26px;border:0;cursor:pointer;font:400 16px/1 "Alfa Slab One",serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:transform .15s;
+  -webkit-mask:radial-gradient(circle at 0 50%,#0000 3.5px,#000 4px) left/51% 10px repeat-y,radial-gradient(circle at 100% 50%,#0000 3.5px,#000 4px) right/51% 10px repeat-y;
+  mask:radial-gradient(circle at 0 50%,#0000 3.5px,#000 4px) left/51% 10px repeat-y,radial-gradient(circle at 100% 50%,#0000 3.5px,#000 4px) right/51% 10px repeat-y;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.ticket.tbtn::before{inset:5px 11px;border-width:1.5px}
+.tores{margin-top:26px}
+select option{background:var(--card);color:var(--ink)}
+select option:disabled{color:#45413c}
+.ticket.tbtn-lg{min-height:56px;padding:0 30px;font-size:19px}
+.ticket.tbtn-lg::before{inset:6px 13px}
+.ticket.tbtn:hover{transform:translateY(-2px) rotate(-1deg)}
+.ticket.tbtn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.ticket.tbtn svg{flex:none;animation:nudge 1.8s ease-in-out infinite}
+/* the eight stocks */
+.tk-orange{--paper:#e38a3e;--ink:#2b1a0e;--acc:#a82418}
+.tk-drive{--paper:#cdc5b1;--ink:#3b3a35;--acc:#9e232a;--hfam:"Barlow Condensed",sans-serif;--hw:800;--hls:.06em}
+.tk-movie{--paper:#b9a2c1;--ink:#3a2c4a;--acc:#a8242c;--stripe:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 3px,transparent 3px 9px);--hfam:"Josefin Sans",sans-serif;--hw:300;--hls:.2em;--sfam:"Josefin Sans",sans-serif}
+.tk-green{--paper:#8fae8c;--ink:#2b3a2a;--acc:#2b3a2a}
+.tk-cinema{--paper:#b7dbe4;--ink:#1f3a63;--acc:#b8322a;--hfam:"Barlow Condensed",sans-serif;--hw:800;--hls:.05em;--sfam:"Barlow Condensed",sans-serif}
+.tk-theatre{--paper:#dfa449;--ink:#3a2410;--acc:#a8242c}
+.tk-coupon{--paper:#ece2cc;--ink:#24304f;--acc:#b8322a}
+.tk-cream{--paper:#f5ecd2;--ink:#1f3a63;--acc:#1f3a63;--stripe:repeating-linear-gradient(0deg,rgba(226,180,70,.32) 0 2px,transparent 2px 7px);--sfam:Georgia,"Times New Roman",serif}
+.final .fl{margin:0;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fs{font:800 clamp(5rem,12vw,9rem)/.9 "Barlow Condensed",sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.fs span{color:var(--ink);font-size:.5em}
+.fm{margin:8px 0 0;font-size:clamp(1.1rem,2vw,1.5rem);font-weight:600}
+.reveal{margin-top:32px;padding-top:24px;border-top:2px solid var(--line)}
+.showbtn{min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--accent);color:#1a1004;font:800 20px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.key{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.k{display:grid;grid-template-columns:2em minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.kn{font:800 18px "Barlow Condensed",sans-serif;color:var(--muted)}
+.kt{display:flex;flex-direction:column;color:var(--muted);font-size:14px;line-height:1.3}
+.kt b{color:var(--ink);font-size:17px}
+.kw{display:flex;flex-direction:column;font:800 clamp(1.2rem,2vw,1.6rem)/1.1 "Barlow Condensed",sans-serif;color:var(--accent);white-space:nowrap}
+.kg{font-size:14px;color:var(--muted);white-space:nowrap;min-width:6.5em;text-align:right}
+.kg{display:flex;flex-direction:column;align-items:flex-end}.kg .y{color:var(--ok)}.kg .n{color:var(--no)}
+
+@media(max-width:1100px){
+  :root{--rail:0px;--fh:min(84vh,58vw)}
+  .rail{display:none}
+  .col{display:none}
+  .stage,.room{width:50%}
+  main{margin-left:50%}
+  .ch{padding:clamp(40px,7vh,80px) max(20px,3vw)}
+}
+@media(max-width:600px){
+  :root{--fh:calc(var(--bh) - 20px)}
+  .rail{display:none}.topbar{display:block}
+  html{scroll-padding-top:calc(40px + var(--bh))}
+  .stage{left:0;width:100%;top:40px;bottom:auto;height:var(--bh);z-index:4;background:var(--bg) radial-gradient(ellipse 60% 60% at 50% 50%,rgba(255,170,70,.15),transparent 70%)}
+  .marquee{left:50%}
+  main{margin-left:0;padding-top:calc(40px + var(--bh))}
+  .ch{min-height:54svh;padding:32px 20px 48px}
+  .k{grid-template-columns:minmax(0,1fr) auto}.kn{display:none}.kg{grid-column:1/-1;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue svg,.ticket.tbtn svg{animation:none}.art,.marquee>img{transition:none}}
+@media(max-width:600px){.ticket{padding:12px 18px;grid-template-columns:minmax(0,1fr)!important}.ticket::before{inset:12px 18px}.t-main{padding:12px 10px}.t-side,.t-num,.t-admit-v{display:none}.t-admit{letter-spacing:.1em}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="rail" aria-label="Chapters"><ol id="rail"></ol></nav>
+<div class="topbar"><p class="row"><span id="tbl">RAD Movie Night</span><b id="tbn">Intro</b></p><div class="bar" id="tbar"></div></div>
+
+<div class="stage">
+  <div class="marquee" id="marquee" role="img" aria-label="Marquee poster frame">
+    <i class="col l" aria-hidden="true"></i><i class="col r" aria-hidden="true"></i>
+    <img src="marquee.webp" alt="">
+    <div class="poster">
+      <div class="layer art" id="art"></div>
+      <div class="layer glare"></div>
+    </div>
+    <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="ch" id="intro">
+    <div class="wrap">
+      <p class="kicker">Oakland Unified School District<small>Research, Assessment &amp; Data</small></p>
+      <h1 class="hero">RAD Movie Night <em>2026</em></h1>
+      <p class="tag">Space epics, a horror movie, a documentary, a bunny cop and a Cannes winner. Every movie on this marquee is someone's favorite. Scroll to change the poster and pick who you think chose it.</p>
+      <p class="updated">Last updated November 27, 2026</p>
+      <button class="ticket tk-orange tbtn" id="start" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Admit One</button>
+    </div>
+  </section>
+  <section class="ch" id="facts">
+    <div class="wrap">
+      <span class="pill">Now showing</span>
+      <h2 id="factsH"></h2>
+      <p class="lead">Before you guess, here's what the RAD team's movie picks look like together.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+  <div id="shows"></div>
+  <section class="ch" id="results">
+    <div class="wrap">
+      <span class="pill">Results</span>
+      <h2>How did you do?</h2>
+      <div class="final ticket" id="ticket"></div>
+      <div class="reveal">
+        <p class="lead" id="scoreLine">Want to see who picked what?</p>
+        <button class="ticket tk-orange tbtn tbtn-lg" id="showAns" type="button">Show the answers</button>
+        <ol class="key" id="key"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const people=["Christina","Eman","Juan","Justin","Kevin","Kimsean","Linh","Rattana","Rinat","Scout","Thuy","Tomoyo"];
+/* img: put a poster file name here (e.g. "obsession.jpg") to show it in the frame instead of the drawn card. answers: everyone whose pick it was. */
+const movies=[
+  {title:"One Battle After Another",img:"one-battle.jpg",genre:"Action thriller",date:"September 26, 2025",year:2025,answers:["Rinat"],desc:"A burned-out former revolutionary has been living quietly off the grid with his teenage daughter, until an old enemy resurfaces and pulls him back into the fight.",g:"linear-gradient(170deg,#2b1f14,#0d0906)",fg:"#ffe7c2",ac:"#d9572b"},
+  {title:"Zootopia",img:"zootopia.jpg",genre:"Animated comedy",date:"March 4, 2016",year:2016,answers:["Eman"],desc:"In a city run entirely by animals, an eager rookie bunny cop teams up with a smooth-talking con-artist fox to crack a missing-animals case.",g:"linear-gradient(170deg,#5fb7e6,#2c6fb3 60%,#173c6a)",fg:"#fff",ac:"#ff8a3c"},
+  {title:"La Bola Negra",img:"la-bola-negra.jpg",genre:"Drama",date:"October 16, 2026",year:2026,answers:["Kevin"],desc:"Three men in three eras of Spain (1932, 1937 and 2017) are linked by desire, heartbreak and one of Federico García Lorca's last, unfinished works.",g:"linear-gradient(180deg,#3a2a1c,#1a130d 70%)",fg:"#f6ecdf",ac:"#e0a96d"},
+  {title:"The Fifth Element",img:"fifth-element.jpg",genre:"Sci-fi action",date:"May 9, 1997",year:1997,answers:["Christina"],desc:"In 23rd-century New York, a cab driver and former soldier gets pulled into a race to save the world when a mysterious young woman drops into his taxi.",g:"linear-gradient(170deg,#ff7a1a,#c2261a 55%,#2a0b1f)",fg:"#fff",ac:"#ffd14a"},
+  {title:"Obsession",img:"obsession.jpg",genre:"Horror",date:"May 15, 2026",year:2026,answers:["Kimsean"],desc:"A young man who's secretly in love with his friend makes a wish that she'll love him back. It works a little too well.",g:"radial-gradient(circle at 50% 40%,#3a0610,#0a0204 70%)",fg:"#ffd6dc",ac:"#ff2a4a"},
+  {title:"Project Hail Mary",img:"project-hail-mary.jpg",genre:"Sci-fi adventure",date:"March 20, 2026",year:2026,answers:["Juan"],desc:"A man wakes up alone on a spaceship far from Earth with no memory of who he is or how he got there, and has to work out why he's there.",g:"radial-gradient(circle at 70% 30%,#f5c04a,#a6431a 35%,#0d1020 75%)",fg:"#fff",ac:"#ffcf5a"},
+  {title:"Me Before You",img:"me-before-you.jpg",genre:"Romance",date:"June 3, 2016",year:2016,answers:["Justin"],desc:"A cheerful, small-town young woman takes a job as a caregiver for a wealthy, sharp-tongued young man after an accident leaves him paralyzed.",g:"linear-gradient(170deg,#f6d6c4,#d98a8a 60%,#6a2a3a)",fg:"#fff",ac:"#c2185b"},
+  {title:"You Can See Everything",img:"you-can-see-everything.jpg",genre:"Documentary",date:"October 16, 2026",year:2026,answers:["Scout","Tomoyo"],hint:"Two people picked this one. Guess both: each right name is worth a point.",hicon:"users",desc:"Weeks before a notorious Silicon Valley founder reports to prison, she lets a film crew follow her every move. What starts as a simple portrait gets much, much stranger.",g:"linear-gradient(180deg,#e9e4da,#b8b1a4)",fg:"#151515",ac:"#ffffff"},
+  {title:"The Princess Bride",img:"princess-bride.jpg",genre:"Fantasy adventure",date:"September 25, 1987",year:1987,answers:["Thuy"],desc:"A grandfather reads his sick grandson a storybook full of sword fights, giants, pirates, true love and a princess who's about to marry the wrong prince.",g:"linear-gradient(170deg,#3d5a2a,#16240f)",fg:"#fff3cf",ac:"#e8c66a"},
+  {title:"Spider-Man: Brand New Day",img:"spider-man-brand-new-day.jpg",genre:"Superhero",date:"July 31, 2026",year:2026,answers:["Rattana"],desc:"With the whole world having forgotten who he is, Peter Parker is on his own, working full time as Spider-Man in New York while new trouble closes in.",g:"linear-gradient(180deg,#8f1d1d,#3a0b0b 70%)",fg:"#fff0ec",ac:"#ffcf5a"},
+  {title:"Dune: Part Three",img:"dune-part-three.jpg",pos:"50% 50%",genre:"Sci-fi epic",date:"December 18, 2026",year:2026,upcoming:true,answers:["Linh"],hint:"The person who picked this hasn't seen it yet. Nobody has.",hicon:"puzzled",desc:"The final chapter of the Dune trilogy, picking up years after the events of Part Two.",g:"linear-gradient(180deg,#e9a85a,#a8551f 55%,#2b1206)",fg:"#fff4e0",ac:"#ffcf8a"}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const W=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen"];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const names=a=>a.length>1?a.slice(0,-1).join(', ')+' & '+a[a.length-1]:a[0];
+
+function card(s){
+  if(s.img)return s.fit==="contain"?`<img src="${esc(s.img)}" alt="" style="position:absolute;inset:0;filter:blur(16px) brightness(.75);transform:scale(1.25)"><img src="${esc(s.img)}" alt="" style="position:absolute;inset:0;object-fit:contain">`:`<img src="${esc(s.img)}" alt="" style="object-position:${s.pos||"50% 50%"}">`;
+  const w=Math.max(...s.title.split(' ').map(x=>x.length)),L=s.title.length,fs=Math.min(L>18?16:22,80/(w*.6)).toFixed(1)+'cqw';
+  return `<div class="tc" style="--g:${s.g};--fg:${s.fg};--ac:${s.ac};--fs:${fs}"><p class="top">${esc(s.genre)}</p><h3>${esc(s.title)}</h3><p class="bot">${s.upcoming?'Coming '+s.year:s.year}</p></div>`;
+}
+const SPECIAL={
+  intro:`<div class="tc" style="--g:radial-gradient(circle at 50% 45%,#3a2410,#0b0705 75%);--fg:#fff;--ac:#ffae42;--fs:13cqw"><p class="top">Before the feature</p><h3>Please silence your cell phones</h3><p class="bot">Thank you</p></div>`,
+  facts:`<div class="tc" style="--g:radial-gradient(circle at 50% 45%,#2a1a0c,#080605 75%);--fg:#fff;--ac:#ffae42;--fs:19cqw"><p class="top">${movies.length} features</p><h3>Now<br>showing</h3><p class="bot">Admit one</p></div>`,
+  results:`<div class="tc" style="--g:#060606;--fg:#fff;--ac:#ffae42;--fs:24cqw"><h3>The<br>End</h3><p class="bot">RAD · 2026</p></div>`
+};
+
+/* facts */
+const yrs=movies.map(s=>s.year),lo=Math.min(...yrs),hi=Math.max(...yrs);
+$('factsH').textContent=`${cap(W[movies.length]||movies.length)} movies. ${hi-lo} years of film. Pass the popcorn.`;
+const IC={
+ hour:'<path d="M6.5 7h11"/><path d="M6.5 17h11"/><path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z"/><path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z"/>',
+ cal:'<path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M11 15h1"/><path d="M12 15v3"/>',
+ rocket:'<path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/><path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/>',
+ users:'<path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>',
+ ghost:'<path d="M5 11a7 7 0 0 1 14 0v7a1.78 1.78 0 0 1 -3.1 1.4a1.65 1.65 0 0 0 -2.6 0a1.65 1.65 0 0 1 -2.6 0a1.65 1.65 0 0 0 -2.6 0a1.78 1.78 0 0 1 -3.1 -1.4v-7"/><path d="M10 10l.01 0"/><path d="M14 10l.01 0"/><path d="M10 14a3.5 3.5 0 0 0 4 0"/>',
+ puzzled:'<path d="M14.986 3.51a9 9 0 1 0 1.514 16.284c2.489 -1.437 4.181 -3.978 4.5 -6.794"/><path d="M10 10h.01"/><path d="M14 8h.01"/><path d="M12 15c1 -1.333 2 -2 3 -2"/><path d="M20 9v.01"/><path d="M20 6a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/>'
+};
+const svg=ic=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[ic]}</svg>`;
+const stat=(n,t,ic)=>`<div class="stat"><div class="sh">${svg(ic)}<div class="big">${n}</div></div><p>${t}</p></div>`;
+const newest=movies.filter(s=>s.year===hi).length,soon=movies.filter(s=>s.upcoming).length;
+$('stats').innerHTML=[
+  stat(hi-lo,`years between the oldest pick (${lo}) and the newest (${hi})`,'hour'),
+  stat(newest,`movies from ${hi}${soon?`, and ${soon===1?'one isn\'t':soon+' aren\'t'} even out yet`:''}`,'cal'),
+  stat(3,'sci-fi movies, from 23rd-century New York to the far side of space','rocket'),
+  stat(2,'people who picked the exact same movie','users'),
+  stat(1,'horror movie, one documentary and one Cannes winner','ghost')
+].join('');
+
+/* movie sections */
+const opts='<option value="">Choose a person…</option>'+people.map(p=>`<option>${esc(p)}</option>`).join('');
+$('shows').innerHTML=movies.map((s,i)=>`
+<section class="ch show" id="movie-${i+1}">
+ <div class="wrap">
+  <span class="pill">Feature ${String(i+1).padStart(2,'0')} of ${movies.length}</span>
+  <h2><span class="mt">${esc(s.title)}</span><span class="yr">${s.year}</span></h2>
+  <p class="desc">${esc(s.desc)}</p>${s.hint?`<p class="hint">${svg(s.hicon||'puzzled')}<span><b>Hint:</b> ${esc(s.hint)}</span></p>`:''}
+  <p class="meta"><b>${esc(s.genre)}</b><br>${s.upcoming?'Opens':'Released'} ${esc(s.date)}</p>
+  ${s.answers.length>1?s.answers.map((_,j)=>`<label class="g" for="g${i}_${j}">${j?'And the other person?':'Whose favorite movie is this?'}</label><select id="g${i}_${j}" data-i="${i}" data-j="${j}" style="margin-bottom:12px">${opts}</select>`).join(''):`<label class="g" for="g${i}">Whose favorite movie is this?</label><select id="g${i}" data-i="${i}" data-j="0">${opts}</select>`}${i===movies.length-1?`<div class="tores"><button class="ticket tk-orange tbtn" id="toResults" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Ready to see your results!?</button></div>`:''}
+ </div>
+</section>`).join('');
+
+/* marquee: bulbs flare, poster fades, soft click */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sound=false,ac=null;
+function click(delay=0,vol=1){if(!sound)return;try{
+  /* one kernel of popcorn: a sharp crack plus a short hollow "pok" */
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const t=ac.currentTime+delay,v=.8+Math.random()*.45;
+  const n=Math.floor(ac.sampleRate*.04),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
+  for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*Math.exp(-k/(ac.sampleRate*.006));
+  const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),hp=ac.createBiquadFilter(),ng=ac.createGain();
+  bp.type='bandpass';bp.frequency.value=2400*v;bp.Q.value=1.4;hp.type='highpass';hp.frequency.value=700;ng.gain.value=.5*vol;
+  src.buffer=buf;src.connect(hp).connect(bp).connect(ng).connect(ac.destination);src.start(t);
+  const o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(520*v,t);o.frequency.exponentialRampToValueAtTime(170*v,t+.035);
+  og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.22*vol,t+.002);og.gain.exponentialRampToValueAtTime(.0008,t+.06);
+  o.connect(og).connect(ac.destination);o.start(t);o.stop(t+.07);
+}catch(e){}}
+/* leaving Obsession: a stiff piece of plastic breaking cleanly in two */
+function snap(){if(!sound)return;try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const t=ac.currentTime,out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);
+  /* a very short, bright impulse rung through a narrow resonance: the hard "tck" of plastic */
+  const click=(at,f,q,vol,len)=>{const n=Math.floor(ac.sampleRate*.004),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+    for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*(1-k/n);
+    const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),bp=ac.createBiquadFilter(),g=ac.createGain();
+    hp.type='highpass';hp.frequency.value=1800;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;
+    g.gain.setValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+len);
+    s.buffer=b;s.connect(hp).connect(bp).connect(g).connect(out);s.start(t+at)};
+  click(0,4300,9,2.4,.03);        /* the break */
+  click(0,2600,5,1.2,.02);        /* body of the piece */
+  click(.007,5600,10,.9,.02);     /* second half letting go */
+  const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(3200,t);o.frequency.exponentialRampToValueAtTime(2700,t+.03);
+  og.gain.setValueAtTime(.09,t);og.gain.exponentialRampToValueAtTime(.001,t+.035);o.connect(og).connect(out);o.start(t);o.stop(t+.04);
+}catch(e){}}
+const unlock=()=>{if(sound)return;sound=true;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
+let curKey='intro',swapT=null,endT=null;
+const contentFor=k=>typeof k==='number'?card(movies[k]):SPECIAL[k];
+function show(k,label){
+  if(k===curKey)return;const leaving=curKey;curKey=k;
+  const mq=$('marquee');mq.setAttribute('aria-label','Poster: '+label);
+  if(reduce){$('art').innerHTML=contentFor(k);return}
+  click();rush();mq.classList.add('swap');
+  clearTimeout(swapT);clearTimeout(endT);
+  swapT=setTimeout(()=>{$('art').innerHTML=contentFor(curKey)},280);
+  endT=setTimeout(()=>mq.classList.remove('swap'),340);
+}
+$('art').innerHTML=SPECIAL.intro;
+
+/* night sky: twinkling stars and the occasional shooting star */
+(()=>{
+  const cv=$('sky'),c=cv.getContext('2d');let W=0,H=0,dpr=1,stars=[],shot=null,nextShot=0;
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(W*H/1000);stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()<.92?Math.random()*.8+.3:Math.random()*.7+1.1,a:Math.random()*.6+.25,p:Math.random()*6.3,s:Math.random()*1.2+.4}))}
+  function draw(t){
+    c.clearRect(0,0,W,H);
+    for(const st of stars){const a=reduce?st.a:st.a*(.65+.35*Math.sin(st.p+t*.001*st.s));c.globalAlpha=a;c.fillStyle='#fff';c.beginPath();c.arc(st.x,st.y,st.r,0,6.3);c.fill()}
+    c.globalAlpha=1;
+    if(!reduce){
+      if(!shot&&t>nextShot){const ang=(18+Math.random()*22)*Math.PI/180,dir=Math.random()<.5?1:-1;shot={x:Math.random()*W*.8+W*.1,y:Math.random()*H*.35,dx:Math.cos(ang)*dir,dy:Math.sin(ang),len:120+Math.random()*120,spd:.9+Math.random()*.5,t0:t,life:900+Math.random()*500}}
+      if(shot){const k=(t-shot.t0)/shot.life;if(k>=1){shot=null;nextShot=t+4000+Math.random()*7000}else{
+        const d=k*shot.life*shot.spd,hx=shot.x+shot.dx*d,hy=shot.y+shot.dy*d,tx=hx-shot.dx*shot.len,ty=hy-shot.dy*shot.len,fade=Math.sin(k*Math.PI);
+        const g=c.createLinearGradient(hx,hy,tx,ty);g.addColorStop(0,`rgba(255,255,255,${.95*fade})`);g.addColorStop(.25,`rgba(255,230,190,${.5*fade})`);g.addColorStop(1,'rgba(255,220,180,0)');
+        c.strokeStyle=g;c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.moveTo(hx,hy);c.lineTo(tx,ty);c.stroke();
+        c.fillStyle=`rgba(255,255,255,${fade})`;c.beginPath();c.arc(hx,hy,1.6,0,6.3);c.fill()}}
+    }
+  }
+  let last=0;function loop(t){if(!document.hidden&&t-last>33){draw(t);last=t}requestAnimationFrame(loop)}
+  size();addEventListener('resize',size);nextShot=performance.now()+2500;
+  if(reduce)draw(0);else requestAnimationFrame(loop);
+})();
+
+/* chasing bulbs, in clockwise order around the frame */
+const BULBS=[[7.47,44.63],[7.51,34.63],[7.48,25.11],[7.68,15.12],[7.24,5.36],[21.18,5.65],[34.97,5.49],[49.23,5.35],[62.68,5.3],[77.33,5.26],[90.97,5.28],[91.85,15.36],[91.51,24.67],[91.3,34.88],[91.22,44.75],[91.33,54.09],[91.39,64.41],[91.89,73.89],[92.21,83.97],[92.25,93.76],[77.92,93.8],[63.66,93.8],[49.75,93.71],[35.42,93.45],[21.82,93.83],[7.51,93.51],[7.4,83.75],[7.23,73.8],[7.43,64.25],[7.63,54.02]];
+$('bulbs').innerHTML=BULBS.map(([x,y])=>`<i class="bulb" style="left:${x}%;top:${y}%"></i>`).join('');
+const bulbEls=[...document.querySelectorAll('.bulb')];let phase=0,fastUntil=0;
+function chase(){
+  if(!document.hidden){bulbEls.forEach((b,k)=>b.classList.toggle('on',(k+phase)%3===0));phase=(phase+1)%3}
+  setTimeout(chase,performance.now()<fastUntil?70:320);
+}
+if(reduce)bulbEls.forEach(b=>b.classList.add('on'));else chase();
+const rush=()=>{fastUntil=performance.now()+800};
+
+/* results ticket: the orange stock */
+(()=>{
+  const serial=String(100000+Math.floor(Math.random()*900000));
+  const note='<div class="t-side l" aria-hidden="true">Not good<br>if detached</div>';
+  const numL=`<div class="t-num l" aria-hidden="true">${serial}</div>`,numR=`<div class="t-num r" aria-hidden="true">${serial}</div>`;
+  const head=(band)=>band?'<div class="t-band"><p class="t-k">Your Score</p></div>':'<p class="t-k">Your Score</p><div class="t-rule"></div>';
+  const STOCKS=[
+    {c:'tk-orange',L:note,R:numR},
+    {c:'tk-drive',L:numL,R:numR},
+    {c:'tk-movie',L:numL,R:'',sub:'RAD Movie Night ★ Admit One'},
+    {c:'tk-green',L:'',R:numR,sub:'Good for one RAD Movie Night'},
+    {c:'tk-cinema',L:'',R:numR},
+    {c:'tk-theatre double',L:numL,R:numR},
+    {c:'tk-coupon tpill',L:'',R:numR,band:true,sub:'RAD Movie Night ★ Face value'},
+    {c:'tk-cream',L:numL,R:'<div class="t-admit-v" aria-hidden="true">Admit<br>One</div>'}
+  ];
+  const t=STOCKS[0],el=$('ticket');
+  el.className='final ticket '+t.c;
+  el.style.gridTemplateColumns=`${t.L?'auto ':''}minmax(0,1fr)${t.R?' auto':''}`;
+  el.innerHTML=`${t.L}<div class="t-main">${head(t.band)}<p class="t-admit">${t.sub||'RAD Movie Night · Admit One'}</p><div class="fs" id="fs"></div><p class="fm" id="fm"></p></div>${t.R}`;
+})();
+
+/* guesses + score */
+/* one point per right name; a movie two people picked has two guesses and two points */
+const state=movies.map(m=>m.answers.map(()=>''));
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.tagName==='SELECT'&&t.dataset.i){const i=+t.dataset.i,j=+(t.dataset.j||0);state[i][j]=t.value;t.classList.toggle('ok',!!t.value);greyTaken();score();if($('key').children.length)tally()}
+});
+const pts=i=>new Set(state[i].filter(g=>g&&movies[i].answers.includes(g))).size;
+function score(){
+  const n=movies.reduce((a,m)=>a+m.answers.length,0),picked=state.flat().filter(Boolean).length,ok=movies.reduce((a,m,i)=>a+pts(i),0);
+  const msg=ok===n?'Perfect score. You really know this team.':ok>=n*.7?'Impressive. You know your coworkers well.':ok>=n*.4?'Not bad. A few plot twists in there.':ok>0?'This team kept you guessing.':'Zero! This team is full of surprises.';
+  $('fs').innerHTML=`${ok}<span>/${n}</span>`;
+  $('fm').textContent=!picked?'No guesses yet. Scroll up and pick someone for each movie.':picked<n?`${msg} (${n-picked} still unguessed.)`:msg;
+}
+function tally(){
+  score();$('scoreLine').textContent="Here's who picked what.";
+  $('key').innerHTML=movies.map((s,i)=>{const gs=state[i].filter(Boolean),seen=new Set();
+    const guess=gs.length?gs.map(g=>{const ok=s.answers.includes(g)&&!seen.has(g);seen.add(g);return `<span class="${ok?'y':'n'}">${ok?'✓ ':'✗ '}${esc(g)}</span>`}).join(''):'No guess';
+    return `<li class="k"><span class="kn">${String(i+1).padStart(2,'0')}</span><span class="kt"><b>${esc(s.title)}</b>${esc(s.genre)} · ${s.year}</span><span class="kw">${s.answers.map(n=>`<span>${esc(n)}</span>`).join("")}</span><span class="kg">${guess}</span></li>`}).join('');
+}
+$('showAns').addEventListener('click',e=>{tally();e.target.remove()});
+function greyTaken(){const sels=[...document.querySelectorAll('select[data-i]')],taken=new Set(sels.map(x=>x.value).filter(Boolean));
+  sels.forEach(x=>[...x.options].forEach(o=>{if(o.value)o.disabled=taken.has(o.value)&&o.value!==x.value}))}
+$('toResults').addEventListener('click',()=>$('results').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+$('start').addEventListener('click',()=>{sound=true;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}$('facts').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* popcorn burst: plays whenever the page moves between the intro and the lineup */
+function kernelSVG(){const r=()=>Math.random();let c='';const n=4+Math.floor(r()*3);
+  for(let i=0;i<n;i++){const a=i/n*6.28+r(),d=9+r()*6,R=10+r()*5;c+=`<circle cx="${(30+Math.cos(a)*d).toFixed(1)}" cy="${(30+Math.sin(a)*d).toFixed(1)}" r="${R.toFixed(1)}"/>`}
+  c+=`<circle cx="30" cy="30" r="${(12+r()*4).toFixed(1)}"/>`;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#fff7e6" stroke="#e9cf98" stroke-width="1.5">${c}</g><path d="M${24+r()*8} ${36+r()*4}q6 4 10 -1" fill="#e2a43c" stroke="#b9781f" stroke-width="1"/></svg>`}
+let burstUntil=0;
+function popcornBurst(){
+  const now=performance.now();if(now<burstUntil)return;burstUntil=now+2600;
+  const N=reduce?0:40,box=document.createElement('div');box.className='popfx';box.setAttribute('aria-hidden','true');
+  const W=innerWidth,H=innerHeight;let html='';const times=[];
+  for(let i=0;i<N;i++){const dl=Math.pow(Math.random(),.8)*1.5,fromLeft=Math.random()<.5,dur=1.3+Math.random()*.7;times.push(dl);
+    const x0=fromLeft?-70:W+10,x1=fromLeft?W*(0.55+Math.random()*.6):W*(0.45-Math.random()*.6)-60;
+    const y0=H*(.55+Math.random()*.4),peak=-(H*(.25+Math.random()*.4)),drop=H*(.15+Math.random()*.4);
+    html+=`<div class="kern" style="--y0:${y0.toFixed(0)}px;--x0:${x0.toFixed(0)}px;--x1:${x1.toFixed(0)}px;--peak:${peak.toFixed(0)}px;--drop:${drop.toFixed(0)}px;--s:${(32+Math.random()*28).toFixed(0)}px;--dl:${dl.toFixed(2)}s;--dur:${dur.toFixed(2)}s;--rot:${((fromLeft?1:-1)*(240+Math.random()*480)).toFixed(0)}deg"><div class="arc">${kernelSVG()}</div></div>`}
+  box.innerHTML=html;if(N)document.body.appendChild(box);
+  const pops=reduce?[0,.15,.3]:times.filter((_,k)=>k%2===0).sort((a,b)=>a-b);
+  pops.forEach(t=>click(t,.55+Math.random()*.45));
+  setTimeout(()=>box.remove(),3600);
+}
+
+/* chapters */
+const chs=[{id:'intro',n:'Intro'},{id:'facts',n:'Lineup'},...movies.map((s,i)=>({id:'movie-'+(i+1),n:String(i+1).padStart(2,'0')})),{id:'results',n:'Results'}];
+$('rail').innerHTML=chs.map(c=>`<li><a href="#${c.id}" data-id="${c.id}">${c.n}</a></li>`).join('');
+let curId=null;
+function pick(){
+  const mob=matchMedia('(max-width:600px)').matches,band=mob?40+innerHeight*.46:0,mid=(band+innerHeight)/2;
+  let id=chs[0].id;for(const c of chs){if($(c.id).getBoundingClientRect().top<=mid)id=c.id}
+  if(id===curId)return;const prevId=curId;curId=id;
+  if((prevId==='intro'&&id==='facts')||(prevId==='facts'&&id==='intro'))popcornBurst();
+  const k=chs.findIndex(c=>c.id===id),si=id.startsWith('movie-')?+id.slice(6)-1:-1;
+  document.querySelectorAll('.rail a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+  $('tbl').textContent=si>=0?movies[si].title:'RAD Movie Night';
+  $('tbn').textContent=si>=0?`${si+1}/${movies.length}`:chs[k].n;
+  $('tbar').style.width=(k/(chs.length-1)*100)+'%';
+  if(si>=0)show(si,movies[si].title);else show(id,id);
+}
+let tick=0;addEventListener('scroll',()=>{if(!tick){tick=requestAnimationFrame(()=>{tick=0;pick()})}},{passive:true});
+addEventListener('resize',pick);pick();
+score();
+}
+</script>
+</body>
+</html>
